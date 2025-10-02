@@ -20,7 +20,7 @@ const shape = struct {
 
     fn UpdateSelf(self: *shape) void {
         MoveSelf(self);
-        CheckCollsion(self);
+        CheckCollision(self);
         UpdateTimer(self);
     }
 
@@ -51,7 +51,7 @@ const shape = struct {
         }
     }
 
-    fn CheckCollsion(self: *shape) void {
+    fn CheckCollision(self: *shape) void {
         if (self.rectangle.y + self.rectangle.height > screenHeight) {
             self.isActive = false;
             self.rectangle.y = screenHeight - self.rectangle.height;
