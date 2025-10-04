@@ -11,20 +11,20 @@ const screenHeight: comptime_int = gridSpace * 24;
 const numberRow: comptime_int = screenWidth / gridSpace;
 const numberColumn: comptime_int = screenHeight / gridSpace;
 
-const shape = struct {
+const Shape = struct {
     rectangle: rl.Rectangle,
     color: rl.Color,
     timer: u8 = 0,
     timerComplete: bool = false,
     isActive: bool = true,
 
-    fn UpdateSelf(self: *shape) void {
-        MoveSelf(self);
-        CheckCollision(self);
-        UpdateTimer(self);
+    fn updateSelf(self: *Shape) void {
+        self.moveSelf();
+        self.checkCollision();
+        self.updateTimer();
     }
 
-    fn MoveSelf(self: *shape) void {
+    fn moveSelf(self: *Shape) void {
         rl.DrawRectangleRec(self.rectangle, self.color);
         if (self.timerComplete and self.isActive) {
             self.rectangle.y += gridSpace;
@@ -40,7 +40,7 @@ const shape = struct {
         }
     }
 
-    fn UpdateTimer(self: *shape) void {
+    fn updateTimer(self: *Shape) void {
         if (self.isActive) {
             self.timerComplete = false;
             self.timer += 1;
@@ -51,32 +51,21 @@ const shape = struct {
         }
     }
 
-    fn CheckCollision(self: *shape) void {
+    fn checkCollision(self: *Shape) void {
         if (self.rectangle.y + self.rectangle.height > screenHeight) {
             self.isActive = false;
             self.rectangle.y = screenHeight - self.rectangle.height;
         }
     }
 };
-var rectO: shape = shape{
-    .rectangle = .{ .x = 0, .y = 0, .height = gridSpace * 2, .width = gridSpace * 2 },
-    .color = rl.PURPLE,
-};
-var rectI: shape = shape{
-    .rectangle = .{ .x = 0, .y = 0, .height = gridSpace * 4, .width = gridSpace },
-    .color = rl.BLUE,
-};
 
-const shapes = struct {
-    rectO,
-    rectI,
-};
-
-var currentShape: shape = randomShape();
-
-pub fn main() anyerror!void {
+pub fn main() !void {
     // Initialization
     //--------------------------------------------------------------------------------------
+    var currentShape: Shape = Shape{
+        .rectangle = .{ .x = 0, .y = 0, .height = gridSpace * 2, .width = gridSpace * 2 },
+        .color = rl.PURPLE,
+    };
 
     rl.InitWindow(screenWidth, screenHeight, "Tetris");
     defer rl.CloseWindow(); // Close window and OpenGL context
@@ -102,7 +91,7 @@ pub fn main() anyerror!void {
             drawGrid();
         }
 
-        currentShape.UpdateSelf();
+        currentShape.updateSelf();
         //----------------------------------------------------------------------------------
     }
 }
@@ -116,5 +105,3 @@ fn drawGrid() void {
         }
     }
 }
-
-fn randomShape() void {}

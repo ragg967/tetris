@@ -4,16 +4,25 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const exe = b.addExecutable(.{
-        .name = "tetris",
-        .root_source_file = b.path("src/main.zig"),
+    // Fetch raylib from GitHub
+    const raylib_dep = b.dependency("raylib", .{
         .target = target,
         .optimize = optimize,
     });
 
-    // Link with raylib
-    exe.linkSystemLibrary("raylib");
-    exe.linkLibC();
+    const exe = b.addExecutable(.{
+        .name = "tetris",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/main.zig"),
+            .target = target,
+            .optimize = optimize,
+        }),
+    });
+
+    // Link raylib and add include path
+    const raylib = raylib_dep.artifact("raylib");
+    exe.linkLibrary(raylib);
+    exe.addIncludePath(raylib_dep.path("src"));
 
     b.installArtifact(exe);
 

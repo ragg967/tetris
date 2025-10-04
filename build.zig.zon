@@ -1,0 +1,12 @@
+.{
+    .name = .tetris,
+    .version = "0.15.1",
+    .dependencies = .{
+        .raylib = .{
+            .url = "https://github.com/raysan5/raylib/archive/refs/heads/master.tar.gz",
+            .hash = "raylib-5.6.0-dev-whq8uCgN2ARX0JijQVUHIgj1SlLHkjP604oyCZWNcZQH",
+        },
+    },
+    .paths = .{""},
+    .fingerprint = 0xbeb86dd42598c2c7,
+}
